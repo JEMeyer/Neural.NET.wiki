@@ -10,29 +10,35 @@ The constructor takes three arguments.
 The length of the hidden layer list dictates how many layers will exist in the network. The nth int in the array will dictate how many nodes will exist in the nth layer of the network.
 
 Here is an example of a "typical" MNIST network with 784 input nodes, and two hidden layers. The first hidden layer has 100 nodes, the next has 50 nodes, and the output layer has 10 nodes.
- > Network _network = new Network(784, new[] { 100, 50 }, 10);
+```sh
+Network _network = new Network(784, new[] { 100, 50 }, 10);
+```
  
-With this, your network is all initialized. Each layer has the matrix of weights and a vector of biases created to the proper dimensions defined in the constructor. These matrices and vectors have been initialized with a value between 0.0 and 1.0 following a normal distrubution.
+With this, your network is all initialized. Each layer has the matrix of weights and a vector of biases created to the proper dimensions defined in the constructor. These matrices and vectors have been initialized with a value between 0.0 and 1.0 following a normal distribution.
 
 At this point your Network is fully functional, but untrained. You can feed in the values you plan on feeding in after training, but as you'd imagine the results will be more or less random. When you want to run the network, simply use:
-> _network.FeedForward(double[] input)
+```sh
+_network.FeedForward(double[] input);
+```
 
 This will return the index of the array in which the network places it's "guess" as to where to classify the input.
  
 ## Training the network
 
-Training has been majorly simplified, just like the Netowrk initialization. All you'll need to do is construct the NetworkTrainer class with the Network object you wish to train, and call the one exposed function.
+Training has been majorly simplified, just like the Network initialization. All you'll need to do is construct the NetworkTrainer class with the Network object you wish to train, and call the one exposed function.
 
-Here is a typical TestRunner constructor:
-> NetworkTrainer _networkTrainer = new NetworkTrainer(_network);
+Here is a typical NetworkTrainer constructor:
+```sh
+NetworkTrainer _networkTrainer = new NetworkTrainer(_network);
+```
 
-The training function function is called StochasticGradientDescent. This readme will update with any extra learning algorithms used and how to implemenet them.
+The training function function is called StochasticGradientDescent.
 
 StochasticGradientDescent takes in 6 parameters:
 
     - The number of training data to use each epoch (as an int)
     - An array of the training data and labels (as double array Tuples)
-    - The numer of epochs or iterations for which to train (as an int)
+    - The number of epochs or iterations for which to train (as an int)
     - Training mini batch size (as an int - an even divisor of training data count)
     - The learning rate (as a double). I recommend starting this around .02-.05
     - The testing data (optional - same array type as training data)
@@ -52,7 +58,7 @@ foreach (Tuple<int, double?> _result in _trainer.StochasticGradientDescent(10000
 }
 ```
 
-I hope this is enough to get started. I'll try to keep this up to date while I push out newer Nuget packages. Even if the repo is slightly different I'll end up updating this for the 'bigger' releases.
+I hope this is enough to get started. Let me know if you have any questions by opening an issue in the repo.
 
 Once you get the network trained, you can serialize and store it to keep your training progress. Whenever you deserialize, simply use 
 ```sh
