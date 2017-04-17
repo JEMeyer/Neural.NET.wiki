@@ -50,8 +50,8 @@ Hopefully this allows you to get up and running. Putting it all together, you wo
 ``` sh
 Network _network = new Network(784, new[] { 100, 50 }, 10);
 NetworkTrainer _networkTrainer = new NetworkTrainter(_network);
-Tupple<double[], double[]> _testData = GetTestData();
-Tupple<double[], double[]> _trainingData = GetTrainingData();
+Tuple<double[], double[]> _testData = GetTestData();
+Tuple<double[], double[]> _trainingData = GetTrainingData();
 foreach (Tuple<int, double?> _result in _trainer.StochasticGradientDescent(10000, _trainingData, 1000, 100, .05, _testingData))
 {
     Console.WriteLine($"Epoch {_result.Item1}: {_result.Item2}%");
