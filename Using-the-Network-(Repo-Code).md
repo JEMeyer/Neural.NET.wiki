@@ -62,8 +62,8 @@ _network.AddLayer(500, NonLinearFunction.Tanh);
 _network.AddLayer(100, NonLinearFunction.ReLU);
 _network.AddLayer(10, NonLinearFunction.LReLU);
 NetworkTrainer _networkTrainer = new NetworkTrainter(_network);
-Tuple<double[], double[]> _testData = GetTestData();
-Tuple<double[], double[]> _trainingData = GetTrainingData();
+Tuple<double[], double[]>[] _testData = GetTestData();
+Tuple<double[], double[]>[] _trainingData = GetTrainingData();
 foreach (Tuple<int, double?> _result in _trainer.StochasticGradientDescent(10000, _trainingData, 1000, 100, .05, _testingData))
 {
     Console.WriteLine($"Epoch {_result.Item1}: {_result.Item2}%");
